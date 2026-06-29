@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --ring: 201 162 75; /* gold */
+  }
+
+  * {
+    border-color: theme("colors.sand");
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-ivory text-charcoal font-sans antialiased;
+    background-image:
+      radial-gradient(60% 50% at 100% 0%, rgba(201, 162, 75, 0.06), transparent 60%),
+      radial-gradient(50% 45% at 0% 100%, rgba(90, 26, 43, 0.05), transparent 55%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4 {
+    @apply font-display tracking-tight text-charcoal;
+  }
+
+  ::selection {
+    background: theme("colors.maroon.DEFAULT");
+    color: theme("colors.ivory");
+  }
+
+  :focus-visible {
+    outline: 2px solid rgb(var(--ring));
+    outline-offset: 2px;
+  }
+
+  /* Refined scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+    height: 10px;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: theme("colors.sand");
+    border-radius: 999px;
+    border: 2px solid theme("colors.ivory");
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: theme("colors.gold.DEFAULT");
+  }
+}
+
+@layer components {
+  .container-wide {
+    @apply mx-auto w-full max-w-[1280px] px-5 lg:px-8;
+  }
+
+  /* Eyebrow / kicker label */
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-[11px] font-semibold uppercase tracking-luxe text-gold-deep;
+  }
+
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-full text-sm font-semibold
+      transition-all duration-200 disabled:cursor-not-allowed disabled:opacity-60
+      focus-visible:outline-none;
+  }
+  .btn-primary {
+    @apply btn bg-maroon px-6 py-3 text-ivory shadow-soft hover:bg-maroon-deep
+      hover:shadow-lift active:translate-y-px;
+  }
+  .btn-gold {
+    @apply btn bg-gold-sheen px-6 py-3 text-maroon-deep shadow-gold
+      hover:brightness-105 active:translate-y-px;
+  }
+  .btn-outline {
+    @apply btn border border-maroon/30 bg-transparent px-6 py-3 text-maroon
+      hover:border-maroon hover:bg-maroon hover:text-ivory;
+  }
+  .btn-ghost {
+    @apply btn px-4 py-2 text-charcoal hover:bg-sand/60;
+  }
+  .btn-dark {
+    @apply btn bg-charcoal px-6 py-3 text-ivory hover:bg-ink active:translate-y-px;
+  }
+
+  .card-surface {
+    @apply rounded-2xl border border-sand/70 bg-white shadow-soft;
+  }
+
+  .field {
+    @apply w-full rounded-xl border border-sand bg-white px-4 py-2.5 text-sm text-charcoal
+      placeholder:text-charcoal/40 transition focus:border-gold focus:ring-2 focus:ring-gold/30
+      focus:outline-none;
+  }
+  .label {
+    @apply mb-1.5 block text-xs font-semibold uppercase tracking-wide text-charcoal/70;
+  }
+
+  .badge {
+    @apply inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold;
+  }
+  .badge-sandbox {
+    @apply badge bg-gold/15 text-gold-deep ring-1 ring-inset ring-gold/30;
+  }
+
+  .link-underline {
+    @apply relative after:absolute after:-bottom-0.5 after:left-0 after:h-px after:w-0
+      after:bg-gold after:transition-all after:duration-300 hover:after:w-full;
+  }
+
+  /* Loading skeleton shimmer */
+  .skeleton {
+    @apply relative overflow-hidden rounded-lg bg-sand/50;
+  }
+  .skeleton::after {
+    content: "";
+    @apply absolute inset-0 -translate-x-full animate-shimmer
+      bg-gradient-to-r from-transparent via-white/60 to-transparent;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+  .bn {
+    font-family: var(--font-bengali), var(--font-sans), sans-serif;
+  }
+  .hairline {
+    @apply h-px w-full bg-gradient-to-r from-transparent via-sand to-transparent;
+  }
+  .gold-text {
+    @apply bg-gold-sheen bg-clip-text text-transparent;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
+  }
+  .no-scrollbar {
+    -ms-overflow-style: none;
+    scrollbar-width: none;
+  }
+}

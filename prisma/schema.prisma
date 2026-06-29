@@ -1,0 +1,90 @@
+// ABORON demo store — SQLite via Prisma.
+// Arrays (sizes/colors/images/items) are stored as JSON strings because
+// SQLite has no native array type. Helpers in src/lib parse them.
+
+generator client {
+  provider      = "prisma-client-js"
+  // "native" for local dev; rhel target for Vercel's serverless runtime.
+  binaryTargets = ["native", "rhel-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model Product {
+  id          String   @id @default(cuid())
+  slug        String   @unique
+  name        String
+  nameBn      String?
+  category    String // burkha | abaya | hijab | niqab | khimar | accessories
+  description String
+  fabric      String
+  price       Int // whole Bangladeshi Taka
+  compareAt   Int? // optional "was" price for sale styling
+  colors      String   @default("[]") // JSON string[]
+  sizes       String   @default("[]") // JSON string[]
+  images      String   @default("[]") // JSON string[] of placeholder tokens
+  stock       Int      @default(0)
+  rating      Float    @default(4.7)
+  featured    Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+}
+
+model Order {
+  id            String        @id @default(cuid())
+  orderNumber   String        @unique
+  customerName  String
+  phone         String
+  email         String?
+  division      String
+  district      String
+  address       String
+  note          String?
+  items         String // JSON string of cart line items
+  subtotal      Int
+  shipping      Int
+  total         Int
+  paymentMethod String // bkash | nagad | card | cod
+  paymentStatus String        @default("pending") // paid_sandbox | pending | failed
+  transactionId String?
+  status        String        @default("processing") // processing | packed | shipped | delivered | cancelled
+  createdAt     DateTime      @default(now())
+  updatedAt     DateTime      @updatedAt
+  transactions  Transaction[]
+}
+
+model Transaction {
+  id            String   @id @default(cuid())
+  orderId       String
+  order         Order    @relation(fields: [orderId], references: [id], onDelete: Cascade)
+  gateway       String // bkash | nagad | card | cod
+  amount        Int
+  status        String   @default("success") // success | failed | pending
+  reference     String // fake transaction id
+  mode          String   @default("sandbox")
+  createdAt     DateTime @default(now())
+}
+
+model Customer {
+  id        String   @id @default(cuid())
+  name      String
+  phone     String   @unique
+  email     String?
+  division  String?
+  district  String?
+  orders    Int      @default(0)
+  spent     Int      @default(0)
+  createdAt DateTime @default(now())
+}
+
+model GatewaySetting {
+  id        String   @id @default(cuid())
+  gateway   String   @unique // bkash | nagad | card | cod
+  label     String
+  enabled   Boolean  @default(true)
+  mode      String   @default("sandbox")
+  updatedAt DateTime @updatedAt
+}
